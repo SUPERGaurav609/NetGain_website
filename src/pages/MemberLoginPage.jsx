@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom'
 import { loginMemberApi } from '../services/memberAuthService'
 
 function resolvePortalUrl() {
-  const configured = (import.meta.env.VITE_PORTAL_URL || 'http://localhost:5173').replace(/\/+$/, '')
+  const isLocal =
+    typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
+  const fallback = isLocal ? 'http://localhost:5173' : 'https://net-gain-panel.vercel.app'
+  const configured = (import.meta.env.VITE_PORTAL_URL || fallback).replace(/\/+$/, '')
   if (typeof window !== 'undefined' && configured === window.location.origin) {
     if (window.location.port === '5173') return `${window.location.protocol}//${window.location.hostname}:5174`
     if (window.location.port === '5174') return `${window.location.protocol}//${window.location.hostname}:5173`
